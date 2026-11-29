@@ -1,0 +1,2 @@
+certificate.json: 101 disjoint boxes cover 37^32 assignments; 709 witness times; minimum bound 622859/32768 > 19.
+seven-smooth.json: 239 disjoint boxes cover 37^43 assignments; 2080 witness times; minimum bound 1573011/65536 > 24.

@@ -1,0 +1,3 @@
+# AI use
+
+The originating AI-assisted search supplied integer certificates and rational witness times. Discovery used a numerical optimization step. ChatGPT Astra 6.2 assisted with independent verification of the two certificates, review of the upper bound, supporting Lean lemmas, and release preparation under human direction. A separate model-assisted literature check compared the exact speed, shift and radius conventions with the upstream search record. The mathematical lower bounds are reproduced by deterministic integer-arithmetic verifiers. The repository and citation credit DannyExperiments. No AI system is proposed as an author. Internally reviewed, not peer reviewed.

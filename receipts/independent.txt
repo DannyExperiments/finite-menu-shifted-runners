@@ -1,0 +1,2 @@
+{"primes": [2, 3, 5], "mandatory": 52, "groups": 32, "witnesses": 709, "boxes": 101, "lower": "622859/32768", "smallest_weight_gap": "267/32768", "mandatory_boundary_witnesses": 154, "optional_boundary_hits": 555, "slack_radius_incidence_differences": 0}
+{"primes": [2, 3, 5, 7], "mandatory": 47, "groups": 43, "witnesses": 2080, "boxes": 239, "lower": "1573011/65536", "smallest_weight_gap": "157/65536", "mandatory_boundary_witnesses": 316, "optional_boundary_hits": 1774, "slack_radius_incidence_differences": 2}

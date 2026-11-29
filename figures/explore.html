@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shifted runners on the circle</title><style>body{background:#fbf8ee;color:#213a43;font:18px system-ui;max-width:44rem;margin:3rem auto;padding:0 1rem}svg{display:block;width:100%;height:auto}input{width:100%}label,output{display:block;margin:1rem 0}</style>
+<h1>Shifted runners on the circle</h1><p>Move time to see all 72 unshifted even speeds. Orange points lie strictly inside the open arc of radius 1/72.</p>
+<svg viewBox="0 0 580 285" aria-label="Projected circle with runner positions"><g id="rings"></g><g id="marks"></g></svg>
+<label for="tick">Time in units of 1/14,600</label><input id="tick" type="range" min="0" max="1460" value="100"><output id="read" aria-live="polite"></output>
+<script>
+const NS='http://www.w3.org/2000/svg', N=14600;
+function element(tag,attrs,parent){let el=document.createElementNS(NS,tag);for(const key in attrs)el.setAttribute(key,attrs[key]);parent.appendChild(el);return el}
+for(let dy of [0,9,18])element('ellipse',{cx:290,cy:145+dy,rx:235,ry:92,stroke:'#a4c6bc',fill:'none'},rings);
+function xy(a){return [290+235*Math.cos(a),145+92*Math.sin(a)]}
+let arc=[];for(let i=-36;i<=36;i++)arc.push(xy(2*Math.PI*i/(72*36)+.32).join(','));
+element('polyline',{points:arc.join(' '),stroke:'#ce633e','stroke-width':9,fill:'none'},rings);
+function render(){let q=+tick.value,hits=0,min=N; marks.replaceChildren();let rows=[];
+for(let v=2;v<=144;v+=2){const r=v*q%N,d=Math.min(r,N-r);hits+=+(72*d<N);min=Math.min(min,d);rows.push([d,r,v])}
+for(let [d,r,v] of rows.sort((a,b)=>b[0]-a[0])){let [cx,cy]=xy(2*Math.PI*r/N+.32);let el=element('circle',{cx,cy,r:72*d<N?5:3.5,fill:72*d<N?'#ce633e':'#15766d'},marks);element('title',{},el).textContent='Speed '+v}
+read.textContent='t = '+q+' / 14600. Runners inside the arc: '+hits+'. Smallest distance: '+min+' / 14600.'}
+tick.addEventListener('input',render);render();
+</script></html>

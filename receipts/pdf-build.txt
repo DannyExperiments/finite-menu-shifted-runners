@@ -1,0 +1,1 @@
+Clean Tectonic 0.17 build with cached AMS/BibTeX inputs, SOURCE_DATE_EPOCH=1795910400. The resulting three-page manuscript and animated guide were visually inspected. All three references resolved. No overfull boxes were reported.

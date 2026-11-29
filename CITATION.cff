@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite the version record when referring to this result."
+title: "Seventy-two runners are necessary and sufficient in two finite shifted-runner families"
+authors:
+  - name: "DannyExperiments"
+version: "1.0.0"
+doi: "10.5281/zenodo.24640984"
+repository-code: "https://github.com/DannyExperiments/finite-menu-shifted-runners"
+date-released: 2026-11-29
+keywords:
+  - shifted lonely runner
+  - finite covering problem
+  - exact certificate
+  - rational witness
+  - smooth numbers
+  - circular distance

@@ -1,0 +1,153 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hmargin=1in,top=.9in,bottom=.9in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\TT}{\mathbb R/\mathbb Z}
+\newcommand{\dist}[1]{\lVert #1\rVert}
+\raggedbottom
+\title[Two finite shifted-runner families]{Seventy-two runners are necessary and sufficient in two finite shifted-runner families}
+\date{29 November 2026}
+\begin{document}
+\begin{abstract}
+We determine the minimum number of runners in two finite menus of velocities
+and phase shifts for which every time on the circle is covered at strict radius
+$1/72$. The first menu is the preregistered r72 family of Munim Technologies.
+The second admits additional velocities divisible by seven.
+The exact optimum in each menu is $72$. The upper bound uses a cyclic gap
+among $73$ points. For the lower bounds, weighted rational witnesses
+exclude every choice of at most $71$ runners in disjoint boxes of the product
+of the finite option sets. The two certificates and their integer-arithmetic
+verifiers accompany the paper.
+\end{abstract}
+\maketitle
+\section{Statement and parameters}
+Write $\dist x=\min_{k\in\mathbb Z}|x-k|$. A runner with speed $v$ and
+phase $s$ covers time $t\in\TT$ if $\dist{vt+s}<1/72$. A placement covers
+the circle if every $t$ is covered by some chosen runner.
+
+Take $P=\{2,3,5\}$ or $P=\{2,3,5,7\}$. A positive integer is
+$P$-smooth if all its prime divisors belong to $P$, with $1$ included.
+Start with the even velocities $2,4,\ldots,144$. Every even base velocity
+is mandatory at phase zero except the $P$-smooth multiples of four.
+Each of those multiples and each odd $P$-smooth integer at most $145$
+is one optional group. For each group one may either omit the runner or
+take it at one of the phases
+\[
+  s_{qb}=q/4+b/146\pmod 1,\qquad
+  q\in\{0,1,2,3\},\quad b\in\{-4,-3,\ldots,4\}.
+\]
+These $36$ phases are distinct: for two coinciding phases the numerator
+$73(q-q')+2(b-b')$ is a multiple of $292$. A nonzero quarter-turn
+difference is at least $73/292$ from an integer, whereas the offset
+difference is at most $16/292$. Thus $q=q'$ and then $b=b'$.
+An even optional speed may retain its original zero phase.
+
+\begin{theorem}
+For each choice of $P$, the smallest possible size of a placement covering
+the circle at strict radius $1/72$ is $72$.
+\end{theorem}
+The first menu is exactly the r72 tier at gain one in the public
+preregistration of Munim Technologies \cite{rules,phases}; removing at least one
+more base runner than the number added means using at most $71$ runners.
+That tier uses the closed test $\dist{vt+s}\le128/9217$.
+Since $72\cdot128=9216<9217$, failure of the strict cover established
+here also excludes that closed cover. The reported r72 status was
+undetermined \cite{results}. These finite menus allow neither arbitrary
+integer velocities nor arbitrary phases.
+
+\section{A covering placement of size 72}
+Use all $72$ even base speeds with phase zero. Fix $t$. Two coinciding points
+among $0,2t,\ldots,144t$ modulo one give some even speed $v$ in the base
+with $\dist{vt}=0$. Otherwise the $73$ cyclic gaps sum to one, and some
+gap has length at most $1/73$. The absolute difference of its endpoint
+indices, multiplied by two, is an allowed positive even speed $v$. Hence
+$\dist{vt}\le1/73<1/72$. This works for every real $t$. Equality in the
+bound $1/73$ occurs at $t=1/146$, when the $73$ points are equally spaced.
+
+\section{A lower bound from rational witnesses}
+The certificates specify rational times $a/b$ that escape all mandatory
+runners. They also give a disjoint partition of the full optional choice
+space. A box consists of one nonempty set of permitted options at each
+optional speed. Within each box put nonnegative integer weights $w_i$
+on witness times $t_i$, and write $W=\sum_i w_i$. For an option $j$,
+write $h(j)$ for the sum of the weights of the witnesses it covers. Absence has load and cost
+zero. Every present option has cost $D=65536$.
+
+\begin{lemma}
+Suppose the allowed options at speed $v$ form $B(v)$. Every covering
+placement in this box with $k$ optional runners satisfies
+\[
+  Dk\ \ge\ W+\sum_v\min_{j\in B(v)}\bigl(c(j)-h(j)\bigr).
+\]
+\end{lemma}
+\begin{proof}
+Let $j_v$ be the selected option in group $v$. As every witness is missed
+by the mandatory runners, it must be hit by a selected option. Thus
+$\sum_v h(j_v)\ge W$. The sum may count some witnesses more than once.
+Adding $\sum_v(c(j_v)-h(j_v))$ to this inequality gives the claim after
+bounding each reduced cost below by its group minimum.
+\end{proof}
+
+For example, if a box has two groups whose best reduced costs are $-4$
+and $1$ in integer units, its certificate bound in those units is $W-3$.
+Negative reduced costs are legal: an option can hit total weight exceeding
+its cost. All reported bounds below use the actual weights in the release.
+
+\section{Checking every box}
+Write $s=u/292$, with $u=(73q+2b)\bmod292$. At a witness $a/b$ compute
+\[
+ m=292b,\qquad r=(292va+bu)\bmod m.
+\]
+The strict incidence test is $72\min(r,m-r)<m$. Equalities are excluded.
+For a mandatory runner use $u=0$. The certificates store
+the witness numerators and denominators, a branch path specifying each
+box, and its sparse list of nonzero witness multipliers. There is one group
+per eligible velocity in increasing order. Within each group options are
+indexed in increasing $(q,b)$ order, with a separate absence marker.
+The independent rectangle replay checks that every listed box lies in the
+full product, that any two boxes are disjoint in at least one coordinate,
+and that the sum of box cardinalities is $37^g$ for $g$ optional groups.
+For finite sets these three checks certify an exhaustive partition.
+
+\begin{center}
+\begin{tabular}{lrr}
+ & $P=\{2,3,5\}$ & $P=\{2,3,5,7\}$\\
+\hline
+Mandatory runners &52&47\\
+Optional groups &32&43\\
+Witness times &709&2080\\
+Boxes &101&239\\
+Smallest lower bound on $k$ & $622859/32768$ & $1573011/65536$\\
+Optional budget at 71 runners &19&24
+\end{tabular}
+\end{center}
+
+The first minimum exceeds $19$ by $267/32768$ and the second exceeds
+$24$ by $147/65536$. The latter difference is the margin of the displayed
+dual bound; a separate direct budget test in the verifier can have a
+different margin. As $k$ is an integer, every strict cover requires
+$52+20=72$ or $47+25=72$ runners, respectively. Together with the even
+placement this proves the theorem.
+
+\section{Reproduction and scope}
+The archive supplies both JSON certificates. One implementation checks
+branch splits as a tree; a second checks disjoint rectangles and their
+volumes. A third recomputes both weighted bounds and a budget-constrained
+overcount of the mass that selected options could hit. The replay uses
+standard Python integer arithmetic. The accompanying partial Lean
+formalization proves the abstract weighted bound and checks the
+threshold arithmetic. The proof of the cyclic-gap bound is given above.
+This is a finite computational result. The unrestricted shifted-runner
+existence question at $71$ runners remains outside its scope.
+
+\medskip\noindent\textit{Review and assistance.}
+Internally reviewed, not peer reviewed. ChatGPT Astra 6.2 assisted with
+the mathematical audit and release preparation under human direction.
+No AI system is proposed as an author.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

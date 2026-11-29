@@ -1,0 +1,2 @@
+PASS | n=71, primes=[2, 3, 5], fixed=52, options=1152, tree nodes=201, leaves=101, rational times=709, weakest optional-runner lower bound=622859/32768, optional budget=19
+PASS | n=71, primes=[2, 3, 5, 7], fixed=47, options=1548, tree nodes=477, leaves=239, rational times=2080, weakest optional-runner lower bound=1573011/65536, optional budget=24
